@@ -7,6 +7,9 @@ let players = [{ id: 1, nickname: "DragonSlayer", juego: "League of Legends", ni
     { id: 2, nickname: "ShadowNinja", juego: "CS:GO", nivel: "Semi-Pro", pais: "México" },
     { id: 3, nickname: "FireMage", juego: "Valorant", nivel: "Amateur", pais: "Argentina" }];
 
+app.listen(3000, () => {
+    console.log('Servidor escuchando en el puerto 3000');
+});
 
 app.get('/players/:id', (req, res) => {
     const player = players.find(p => p.id === parseInt(req.params.id));
@@ -45,10 +48,7 @@ app.get('/players', (req, res) => {
     });
 });
 
-app.listen(3000, () => {
-    console.log('Servidor escuchando en el puerto 3000');
-});
-
+// crear un nuevo jugador
 app.post('/players', (req, res) => {
     const { nickname, juego, nivel, pais } = req.body;
 
